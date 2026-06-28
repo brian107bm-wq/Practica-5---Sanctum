@@ -23,4 +23,18 @@ Route::middleware('auth')->group(function () {
     })->name('perfil');
 });
 
+Route::get('/admin/panel', function () {
+    return view('admin.panel');
+})->middleware('verificar.rol:admin')->name('admin.panel');
+
+Route::get('/movil/inicio', function () {
+    return 'Bienvenido desde un dispositivo móvil.';
+})->middleware('solo.celular');
+Route::get('/movil/perfil', function () {
+    return 'Perfil móvil.';
+})->middleware('solo.celular');
+Route::get('/movil/configuracion', function () {
+    return 'Configuración móvil.';
+})->middleware('solo.celular');
+
 require __DIR__.'/auth.php';
